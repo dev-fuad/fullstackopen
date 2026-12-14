@@ -5,3 +5,5 @@ Step 1:
   - extract header
   - extract content
   - extract total
+Step 2:
+  - extract parts from content
