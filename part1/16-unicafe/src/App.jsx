@@ -2,6 +2,16 @@ import { useState } from "react"
 
 const Statistics = ({good, neutral, bad}) => {
   const total = good + neutral + bad
+
+  if (total === 0) {
+    return (
+      <>
+        <h2>Statistics</h2>
+        <p>No feedback given</p>
+      </>
+    )
+  }
+
   const average = (good - bad) / total
   const positive = (good * 100) / total
 

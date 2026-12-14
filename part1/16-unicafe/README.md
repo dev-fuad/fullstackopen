@@ -6,3 +6,5 @@ Step 2:
   - add more statistics
 Step 3:
   - extract statistics to its own component
+Step 4:
+  - display statistics only once feedback has been gathered
