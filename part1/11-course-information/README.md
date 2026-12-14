@@ -11,3 +11,5 @@ Step 3:
   - use objects
 Step 4:
   - place objects in array
+Step 5:
+  - make a single object for course and its parts
