@@ -1,0 +1,4 @@
+# 1.6 Unicafe
+
+Step 1:
+  - create an app to collect customer feedback with options Good, Neutral and Bad
