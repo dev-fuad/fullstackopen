@@ -7,3 +7,5 @@ Step 1:
   - extract total
 Step 2:
   - extract parts from content
+Step 3:
+  - use objects
