@@ -9,3 +9,5 @@ Step 2:
   - extract parts from content
 Step 3:
   - use objects
+Step 4:
+  - place objects in array
