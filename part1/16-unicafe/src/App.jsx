@@ -8,7 +8,10 @@ const Button = ({name, setFeedback}) => (
 )
 
 const StatisticLine = ({name, value}) => (
-  <p>{name} {value}</p>
+  <tr>
+    <td>{name}</td>
+    <td>{value}</td>
+  </tr>
 )
 
 const Statistics = ({good, neutral, bad}) => {
@@ -29,12 +32,16 @@ const Statistics = ({good, neutral, bad}) => {
   return (
     <>
       <h2>Statistics</h2>
-      <StatisticLine name="Good" value={good} />
-      <StatisticLine name="Neutral" value={neutral} />
-      <StatisticLine name="Bad" value={bad} />
-      <StatisticLine name="all" value={total} />
-      <StatisticLine name="Average" value={average ? average : 0} />
-      <StatisticLine name="Positive" value={positive ? positive : 1} />
+      <table>
+        <tbody>
+          <StatisticLine name="Good" value={good} />
+          <StatisticLine name="Neutral" value={neutral} />
+          <StatisticLine name="Bad" value={bad} />
+          <StatisticLine name="all" value={total} />
+          <StatisticLine name="Average" value={average ? average : 0} />
+          <StatisticLine name="Positive" value={positive ? `${positive}%` : 0} />
+        </tbody>
+      </table>
     </>
   )
 }

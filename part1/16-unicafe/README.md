@@ -10,3 +10,5 @@ Step 4:
   - display statistics only once feedback has been gathered
 Step 5:
   - extract Button and StatisticLine
+Step 6:
+  - display the statistics in an HTML table
