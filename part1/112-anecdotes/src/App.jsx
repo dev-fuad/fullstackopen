@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+const getRandomNumber = (max) => Math.floor(Math.random() * max)
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -14,9 +16,23 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
 
+  const onNextClick = () => {
+    // const randomNumber = getRandomNumber(anecdotes.length)
+    // often generate same random number as current
+    // making it look like nothing happened
+    let randomNumber = selected
+    while (randomNumber === selected) {
+      randomNumber = getRandomNumber(anecdotes.length)
+    }
+
+    console.log(randomNumber)
+    setSelected(randomNumber)
+  }
+
   return (
     <div>
-      {anecdotes[selected]}
+      <p>{anecdotes[selected]}</p>
+      <button onClick={onNextClick}>Next anecdote</button>
     </div>
   )
 }
