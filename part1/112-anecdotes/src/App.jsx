@@ -2,6 +2,26 @@ import { useState } from 'react'
 
 const getRandomNumber = (max) => Math.floor(Math.random() * max)
 
+const Anecdote = ({anecdote, votes}) => (
+  <>
+    <p>{anecdote}</p>
+    <p>has {votes} votes</p>
+  </>
+)
+
+const TopVotedAnecdote = ({anecdote, votes}) => {
+  if (votes <= 0) {
+    return null
+  }
+
+  return (
+    <>
+      <h2>Anecdote with most votes</h2>
+      <Anecdote anecdote={anecdote} votes={votes} />
+    </>
+  )
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -35,12 +55,17 @@ const App = () => {
     setVotes({ ...votes, [selected]: updatedVotes })
   }
 
+  const mostVotes = Object.entries(votes)
+    .reduce((max, vote) => (vote[1] ?? 0) > max[1] ? vote : max, [-1, -1])
+
   return (
     <div>
-      <p>{anecdotes[selected]}</p>
-      <p>has {votes[selected] ?? 0} votes</p>
+      <h2>Anecdote of the day</h2>
+      <Anecdote anecdote={anecdotes[selected]} votes={votes[selected] ?? 0} />
       <button onClick={onVoteClick}>Vote</button>
       <button onClick={onNextClick}>Next anecdote</button>
+
+      <TopVotedAnecdote anecdote={anecdotes[mostVotes[0]]} votes={mostVotes[1]} />
     </div>
   )
 }
