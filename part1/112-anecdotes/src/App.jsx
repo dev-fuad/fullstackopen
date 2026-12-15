@@ -14,7 +14,8 @@ const App = () => {
     'The only way to go fast, is to go well.'
   ]
 
-  const [selected, setSelected] = useState(0)
+  const [selected, setSelected] = useState(getRandomNumber(anecdotes.length))
+  const [votes, setVotes] = useState({})
 
   const onNextClick = () => {
     // const randomNumber = getRandomNumber(anecdotes.length)
@@ -29,9 +30,16 @@ const App = () => {
     setSelected(randomNumber)
   }
 
+  const onVoteClick = () => {
+    const updatedVotes = (votes[selected] ?? 0) + 1
+    setVotes({ ...votes, [selected]: updatedVotes })
+  }
+
   return (
     <div>
       <p>{anecdotes[selected]}</p>
+      <p>has {votes[selected] ?? 0} votes</p>
+      <button onClick={onVoteClick}>Vote</button>
       <button onClick={onNextClick}>Next anecdote</button>
     </div>
   )
