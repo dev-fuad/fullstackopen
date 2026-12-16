@@ -2,4 +2,6 @@
 
 - Step 1:
   - add names to the phonebook
+- Step 2:
+  - add validation for name that already exist
 
