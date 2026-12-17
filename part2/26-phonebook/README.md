@@ -4,4 +4,6 @@
   - add names to the phonebook
 - Step 2:
   - add validation for name that already exist
+- Step 3:
+  - introduce phone number field
 
