@@ -6,4 +6,6 @@
   - add validation for name that already exist
 - Step 3:
   - introduce phone number field
+- Step 4:
+  - implement a search field
 
