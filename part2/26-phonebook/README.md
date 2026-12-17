@@ -8,4 +8,5 @@
   - introduce phone number field
 - Step 4:
   - implement a search field
-
+- Step 5:
+  - refactor
