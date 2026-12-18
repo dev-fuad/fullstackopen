@@ -10,3 +10,5 @@
   - implement a search field
 - Step 5:
   - refactor
+- Step 6:
+  - load initial data from JSON server
