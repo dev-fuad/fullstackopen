@@ -6,7 +6,7 @@ const Person = ({ person, onPersonDeleted }) => {
 
     if (confirmed) {
       personsService.remove(person.id)
-        .then(() => onPersonDeleted(person.id))
+        .then(() => onPersonDeleted(person))
         .catch(logFailure("Delete"))
     }
   }

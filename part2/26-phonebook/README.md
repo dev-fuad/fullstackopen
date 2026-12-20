@@ -20,3 +20,5 @@
   - allow users to delete entries from phonebook
 - Step 10:
   - allow users to update the phone number of already added entry
+- Step 11:
+  - show a notificaiton for a few seconds on a successful operation

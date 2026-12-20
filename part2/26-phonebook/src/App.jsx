@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import FilterInput from './components/FilterInput'
+import Notification from './components/Notification'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
 import personsService, { logFailure } from './services/persons'
@@ -9,6 +10,7 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [phone, setPhone] = useState('')
   const [searchText, setSearchText] = useState('')
+  const [message, setMessage] = useState('')
 
   useEffect(() => {
     personsService.getAll()
@@ -28,6 +30,13 @@ const App = () => {
 
   const search = (event) => {
     setSearchText(event.target.value)
+  }
+
+  const setNotification = (message) => {
+    setMessage(message)
+    setTimeout(() => {
+      setMessage('')
+    }, 3000)
   }
 
   const addPerson = (event) => {
@@ -50,6 +59,7 @@ const App = () => {
         personsService.update(updatedPerson)
           .then((response) => {
             setPersons(persons.map((p) => person.id === p.id ? response : p))
+            setNotification(`Updated ${response.name}`)
             setNewName('')
             setPhone('')
           })
@@ -60,21 +70,24 @@ const App = () => {
     personsService.create({ name, phone })
       .then((response) => {
         setPersons(persons.concat(response))
+        setNotification(`Added ${response.name}`)
         setNewName('')
         setPhone('')
       })
       .catch(logFailure('Create'))
   }
 
-  const removePerson = (id) => {
-    setPersons((_persons) =>
-      _persons.filter((person) => person.id != id)
+  const removePerson = (person) => {
+    setNotification(`Deleted ${person.name}`)
+    setPersons(
+      persons.filter((p) => p.id != person.id)
     )
   }
 
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={message} />
       <FilterInput searchText={searchText} search={search} />
       <h2>Add new</h2>
       <PersonForm
