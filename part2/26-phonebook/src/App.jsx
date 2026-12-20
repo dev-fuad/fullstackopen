@@ -41,10 +41,14 @@ const App = () => {
       alert(`${name} is already added to phonebook`)
       return
     }
-    const id = (persons[persons.length - 1].id ?? 0) + 1;
-    setPersons(persons.concat({ id, name, phone }))
-    setNewName('')
-    setPhone('')
+
+    axios
+      .post("http://localhost:3001/persons", { name, phone })
+      .then((response) => {
+        setPersons(persons.concat(response.data))
+        setNewName('')
+        setPhone('')
+      })
   }
 
   return (

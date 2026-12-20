@@ -12,3 +12,5 @@
   - refactor
 - Step 6:
   - load initial data from JSON server
+- Step 7:
+  - save numbers added to phonebook to backend server
