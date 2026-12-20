@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import FilterInput from './components/FilterInput'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
-import personsService from './services/persons'
+import personsService, { logFailure } from './services/persons'
 
 const App = () => {
   const [persons, setPersons] = useState([])
@@ -15,6 +15,7 @@ const App = () => {
       .then((response) => {
         setPersons(response)
       })
+      .catch(logFailure('Get All'))
   }, [])
 
   const updateName = (event) => {
@@ -47,6 +48,13 @@ const App = () => {
         setNewName('')
         setPhone('')
       })
+      .catch(logFailure('Create'))
+  }
+
+  const removePerson = (id) => {
+    setPersons((_persons) =>
+      _persons.filter((person) => person.id != id)
+    )
   }
 
   return (
@@ -62,7 +70,11 @@ const App = () => {
         addPerson={addPerson}
       />
       <h2>Numbers</h2>
-      <Persons searchText={searchText} persons={persons} />
+      <Persons
+        searchText={searchText}
+        persons={persons}
+        onPersonDeleted={removePerson}
+      />
     </div>
   )
 }

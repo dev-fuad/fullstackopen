@@ -1,4 +1,25 @@
-const Persons = ({ searchText, persons }) => {
+import personsService, { logFailure } from "../services/persons"
+
+const Person = ({ person, onPersonDeleted }) => {
+  const onDelete = () => {
+    const confirmed = window.confirm(`Are you sure you want to delete ${person.name}`)
+
+    if (confirmed) {
+      personsService.remove(person.id)
+        .then(() => onPersonDeleted(person.id))
+        .catch(logFailure("Delete"))
+    }
+  }
+
+  return (
+    <p>
+      <span>{person.name} <small>{person.phone}</small> </span>
+      <button onClick={onDelete}><small>delete</small></button>
+    </p>
+  )
+}
+
+const Persons = ({ searchText, persons, onPersonDeleted }) => {
   const filteredList = (() => {
     const searchQuery = searchText.trimStart()
     if (!searchQuery) {
@@ -13,7 +34,11 @@ const Persons = ({ searchText, persons }) => {
   return (
     <div>
       {filteredList.map((person) => (
-        <p key={person.name}>{person.name} <small>{person.phone}</small></p>
+        <Person
+          key={person.id}
+          person={person}
+          onPersonDeleted={onPersonDeleted}
+        />
       ))}
     </div>
   )

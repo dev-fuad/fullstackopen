@@ -16,3 +16,5 @@
   - save numbers added to phonebook to backend server
 - Step 8:
   - extract communication to backend into its own module
+- Step 9:
+  - allow users to delete entries from phonebook

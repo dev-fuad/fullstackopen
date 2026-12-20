@@ -16,11 +16,6 @@
       "id": "3"
     },
     {
-      "name": "Mary Poppendieck",
-      "phone": "39-23-6423122",
-      "id": "4"
-    },
-    {
       "id": "VrwXEpMIDiw",
       "name": "Brett Lawson",
       "phone": "12-11-445667"
@@ -29,6 +24,11 @@
       "name": "Joseph Goldman",
       "phone": "11-112-12312",
       "id": "Lg-19ibGvuQ"
+    },
+    {
+      "name": "Dave Martin",
+      "phone": "11-12-789866",
+      "id": "sY3C68_7ZcA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
