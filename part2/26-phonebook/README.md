@@ -14,3 +14,5 @@
   - load initial data from JSON server
 - Step 7:
   - save numbers added to phonebook to backend server
+- Step 8:
+  - extract communication to backend into its own module

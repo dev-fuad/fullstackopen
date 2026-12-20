@@ -24,6 +24,11 @@
       "id": "VrwXEpMIDiw",
       "name": "Brett Lawson",
       "phone": "12-11-445667"
+    },
+    {
+      "name": "Joseph Goldman",
+      "phone": "11-112-12312",
+      "id": "Lg-19ibGvuQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

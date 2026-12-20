@@ -1,8 +1,8 @@
-import axios from 'axios'
 import { useEffect, useState } from 'react'
 import FilterInput from './components/FilterInput'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
+import personsService from './services/persons'
 
 const App = () => {
   const [persons, setPersons] = useState([])
@@ -11,10 +11,9 @@ const App = () => {
   const [searchText, setSearchText] = useState('')
 
   useEffect(() => {
-    axios
-      .get('http://localhost:3001/persons')
+    personsService.getAll()
       .then((response) => {
-        setPersons(response.data)
+        setPersons(response)
       })
   }, [])
 
@@ -42,10 +41,9 @@ const App = () => {
       return
     }
 
-    axios
-      .post("http://localhost:3001/persons", { name, phone })
+    personsService.create({ name, phone })
       .then((response) => {
-        setPersons(persons.concat(response.data))
+        setPersons(persons.concat(response))
         setNewName('')
         setPhone('')
       })
