@@ -37,8 +37,23 @@ const App = () => {
       alert("Enter a name to add")
       return
     }
-    if (persons.some((person) => person.name === name)) {
-      alert(`${name} is already added to phonebook`)
+    const person = persons.find((p) => p.name === name)
+    if (person) {
+      if (person.phone === phone) {
+        alert(`${name} is already added to phonebook with this phone number (${phone}).`)
+        return
+      }
+      const confirmedUpdate = window.confirm(`${name} is already added to phonebook. Do you want to update the phone number`)
+
+      if (confirmedUpdate) {
+        const updatedPerson = { ...person, phone }
+        personsService.update(updatedPerson)
+          .then((response) => {
+            setPersons(persons.map((p) => person.id === p.id ? response : p))
+            setNewName('')
+            setPhone('')
+          })
+      }
       return
     }
 

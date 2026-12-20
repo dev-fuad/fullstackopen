@@ -18,3 +18,5 @@
   - extract communication to backend into its own module
 - Step 9:
   - allow users to delete entries from phonebook
+- Step 10:
+  - allow users to update the phone number of already added entry
