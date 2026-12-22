@@ -11,6 +11,7 @@ const App = () => {
   const [phone, setPhone] = useState('')
   const [searchText, setSearchText] = useState('')
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('success')
 
   useEffect(() => {
     personsService.getAll()
@@ -32,11 +33,22 @@ const App = () => {
     setSearchText(event.target.value)
   }
 
-  const setNotification = (message) => {
+  const setNotification = (message, type = "success") => {
     setMessage(message)
+    setMessageType(type)
     setTimeout(() => {
       setMessage('')
     }, 3000)
+  }
+
+  const handleError = (error, person) => {
+    if (error.status === 404) {
+      setNotification(
+        `The information of ${person.name} has already been removed from server`,
+        'error'
+      )
+      setPersons(persons.filter((p) => p.name !== person.name))
+    }
   }
 
   const addPerson = (event) => {
@@ -63,6 +75,10 @@ const App = () => {
             setNewName('')
             setPhone('')
           })
+          .catch((error) => {
+            handleError(error, person)
+            logFailure('Update')(error)
+          })
       }
       return
     }
@@ -77,7 +93,12 @@ const App = () => {
       .catch(logFailure('Create'))
   }
 
-  const removePerson = (person) => {
+  const removePerson = (person, error) => {
+    if (error) {
+      handleError(error, person)
+      logFailure('Delete')(error)
+      return
+    }
     setNotification(`Deleted ${person.name}`)
     setPersons(
       persons.filter((p) => p.id != person.id)
@@ -87,7 +108,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={message} />
+      <Notification message={message} type={messageType} />
       <FilterInput searchText={searchText} search={search} />
       <h2>Add new</h2>
       <PersonForm

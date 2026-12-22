@@ -1,4 +1,4 @@
-import personsService, { logFailure } from "../services/persons"
+import personsService from "../services/persons"
 
 const Person = ({ person, onPersonDeleted }) => {
   const onDelete = () => {
@@ -7,7 +7,7 @@ const Person = ({ person, onPersonDeleted }) => {
     if (confirmed) {
       personsService.remove(person.id)
         .then(() => onPersonDeleted(person))
-        .catch(logFailure("Delete"))
+        .catch((error) => onPersonDeleted(person, error))
     }
   }
 

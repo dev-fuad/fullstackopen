@@ -19,16 +19,6 @@
       "id": "VrwXEpMIDiw",
       "name": "Brett Lawson",
       "phone": "12-123-12345"
-    },
-    {
-      "name": "Joseph Goldman",
-      "phone": "11-112-12312",
-      "id": "Lg-19ibGvuQ"
-    },
-    {
-      "name": "Dave Martin",
-      "phone": "11-12-789866",
-      "id": "sY3C68_7ZcA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

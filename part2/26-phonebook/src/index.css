@@ -1,11 +1,19 @@
-.success {
-  color: green;
-
-  background-color: honeydew;
-
+.notification {
   border: 1px solid green;
   border-radius: 10px;
 
   padding: 10px;
   margin: 10px 0;
+}
+
+.success {
+  color: green;
+  background-color: honeydew;
+  border-color: green;
+}
+
+.error {
+  color: orangered;
+  background-color: mistyrose;
+  border-color: orangered;
 }
