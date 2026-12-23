@@ -8,6 +8,8 @@ import countriesService from './services/countries'
 const App = () => {
   const [filter, setFilter] = useState('')
   const [countries, setCountries] = useState([])
+  const [filteredCountries, setFilteredCountries] = useState([])
+  const [selectedCountry, setSelectedCountry] = useState()
 
   useEffect(() => {
     countriesService.getAll()
@@ -15,15 +17,21 @@ const App = () => {
       .catch((error) => console.log('Fetch countries failed with ', error))
   }, [])
 
-  const filteredCountries = countriesService.filter(countries, filter)
+  const updateFilter = (text) => {
+    setFilter(text)
+    const filtered = countriesService.filter(countries, text)
+    setFilteredCountries(filtered)
 
-  const selectedCountry = filteredCountries.length === 1 ? filteredCountries[0] : null
+    if (filtered.length === 1) {
+      setSelectedCountry(filtered[0])
+    }
+  }
 
   return (
     <div>
-      <SearchInput value={filter} onChange={setFilter} />
+      <SearchInput value={filter} onChange={updateFilter} />
 
-      <CountriesList countries={filteredCountries} />
+      <CountriesList countries={filteredCountries} select={setSelectedCountry} />
 
       <CountryDetails country={selectedCountry} />
     </div>
