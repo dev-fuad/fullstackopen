@@ -9,3 +9,5 @@
     - if only 1 country matches search term show its' details
 - Step 2
   - let user select country to show details of
+- Step 3
+  - show weather of capital of selected country
