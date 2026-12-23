@@ -24,3 +24,5 @@
   - show a notificaiton for a few seconds on a successful operation
 - Step 12:
   - handle 404 error
+
+![Screenshot](./Screenshot.png)

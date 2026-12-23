@@ -11,3 +11,5 @@
   - let user select country to show details of
 - Step 3
   - show weather of capital of selected country
+
+![Screenshot](./Screenshot.png)

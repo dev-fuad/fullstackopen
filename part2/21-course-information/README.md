@@ -11,3 +11,5 @@
   - extend our application to allow for an arbitrary number of courses
 - Step 10:
   - refactor components into their own modules
+
+![Screenshot](./Screenshot.png)
