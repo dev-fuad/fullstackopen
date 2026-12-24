@@ -30,6 +30,13 @@ app.get("/", (req, res) => {
   res.send("Phonebook!")
 })
 
+app.get("/info", (req, res) => {
+  res.send(`
+<p>Phonebook have info for ${data.length} people</p>
+<p>${new Date().toString()}</p>
+  `)
+})
+
 app.get("/api/persons", (req, res) => {
   res.json(data)
 })
