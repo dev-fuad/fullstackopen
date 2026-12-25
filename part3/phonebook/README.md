@@ -14,3 +14,5 @@
   - add error message if name already exist in phonebook
 - Step 7:
   - add morgan middleware and use it with "tiny" configuration
+- Step 8:
+  - log request.body for POST requests
