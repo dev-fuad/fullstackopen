@@ -52,6 +52,18 @@ app.get("/api/persons/:id", (req, res) => {
   }
 })
 
+app.delete("/api/persons/:id", (req, res) => {
+  const id = req.params.id
+  const personIndex = data.findIndex(person => person.id === id)
+
+  if (personIndex) {
+    data.splice(personIndex, 1)[0]
+    res.status(204).end()
+  } else {
+    res.status(404).end()
+  }
+})
+
 app.listen(port, () => {
   console.log(`Phonebook listening on port ${port}`)
 })
