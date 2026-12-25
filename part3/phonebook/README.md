@@ -10,3 +10,5 @@
   - allow user to delete a single entry
 - Step 5:
   - allow user to add a new entry in phonebook
+- Step 6:
+  - add error message if name already exist in phonebook

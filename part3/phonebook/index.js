@@ -44,10 +44,16 @@ app.get("/api/persons", (req, res) => {
 })
 
 app.post("/api/persons", (req, res) => {
-  if (!req.body.name?.trim?.()?.length
-    || !req.body.number?.trim?.()?.length) {
+  const name = req.body.name?.trim?.()
+  const number = req.body.number?.trim?.()
+  if (!name?.length || !number?.length) {
     return res.status(400).json({
       error: 'missing name or number in body'
+    })
+  }
+  if (data.some(p => p.name === name)) {
+    return res.status(400).json({
+      error: `${name} already exists in Phonebook`
     })
   }
 
