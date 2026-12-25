@@ -3,6 +3,8 @@ import express from "express"
 const app = express()
 const port = 3001
 
+app.use(express.json())
+
 const data = [
     {
       "id": "1",
@@ -39,6 +41,25 @@ app.get("/info", (req, res) => {
 
 app.get("/api/persons", (req, res) => {
   res.json(data)
+})
+
+app.post("/api/persons", (req, res) => {
+  if (!req.body.name?.trim?.()?.length
+    || !req.body.number?.trim?.()?.length) {
+    return res.status(400).json({
+      error: 'missing name or number in body'
+    })
+  }
+
+  const person = {
+    id: Math.floor(Math.random() * 10000),
+    name: req.body.name.trim(),
+    number: req.body.number.trim()
+  }
+
+  data.push(person)
+
+  res.status(201).json(person)
 })
 
 app.get("/api/persons/:id", (req, res) => {

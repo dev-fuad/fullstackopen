@@ -8,3 +8,5 @@
   - create a route to get data for a single entry in phonebook
 - Step 4:
   - allow user to delete a single entry
+- Step 5:
+  - allow user to add a new entry in phonebook
