@@ -19,3 +19,9 @@
   - deploy the complete App including frontend build in dist folder
 - Step 12:
   - introduce a temporary mongo.js to test connection with DB
+- Step 13:
+  - connect DB with actual Backend moving get and getAll functions to use our MongoDB
+- Step 14:
+  - update POST method to save new numbers to DB
+- Step 15:
+  - update the DELETE method to remove entry from DB
