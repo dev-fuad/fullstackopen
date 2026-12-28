@@ -25,3 +25,5 @@
   - update POST method to save new numbers to DB
 - Step 15:
   - update the DELETE method to remove entry from DB
+- Step 16:
+  - move the error handling of the application to a new error handler middleware

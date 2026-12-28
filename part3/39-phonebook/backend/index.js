@@ -12,47 +12,27 @@ app.use(express.static('dist'))
 morgan.token('data', function (req) { return JSON.stringify(req.body) })
 app.use(morgan(":method :url :status :res[content-length] - :response-time ms :data"))
 
-const data = [
-    {
-      "id": "1",
-      "name": "Arto Hellas",
-      "phone": "040-123456"
-    },
-    {
-      "id": "2",
-      "name": "Ada Lovelace",
-      "phone": "39-44-5323523"
-    },
-    {
-      "id": "3",
-      "name": "Dan Abramov",
-      "phone": "12-43-234345"
-    },
-    {
-      "id": "4",
-      "name": "Mary Poppendieck",
-      "phone": "39-23-6423123"
-    }
-]
-
-app.get("/", (req, res) => {
+app.get("/", (_, res) => {
   res.send("Phonebook!")
 })
 
-app.get("/info", (req, res) => {
-  res.send(`
-<p>Phonebook have info for ${data.length} people</p>
-<p>${new Date().toString()}</p>
-  `)
+app.get("/info", (_, res) => {
+  Person.find({})
+    .then((persons) => {
+      res.send(`
+        <p>Phonebook have info for ${persons.length} people</p>
+        <p>${new Date().toString()}</p>
+      `)
+    })
 })
 
-app.get("/api/persons", (req, res) => {
+app.get("/api/persons", (req, res, next) => {
   Person.find({}).then((persons) => {
     res.json(persons)
-  })
+  }).catch((error) => next(error))
 })
 
-app.post("/api/persons", (req, res) => {
+app.post("/api/persons", (req, res, next) => {
   const name = req.body.name?.trim?.()
   const phone = req.body.phone?.trim?.()
   if (!name?.length || !phone?.length) {
@@ -68,21 +48,48 @@ app.post("/api/persons", (req, res) => {
 
   const person = new Person({ name, phone })
 
-  person.save().then((savedPerson) => res.status(201).json(savedPerson))
+  person.save()
+    .then((savedPerson) => res.status(201).json(savedPerson))
+    .catch((error) => next(error))
 })
 
-app.get("/api/persons/:id", (req, res) => {
+app.get("/api/persons/:id", (req, res, next) => {
   const id = req.params.id
   Person.findById(id)
-    .then((person) => res.json(person))
-    .catch(() => res.status(404).end())
+    .then((person) => {
+      if (person)
+        res.json(person)
+      else
+        res.status(404).end()
+    })
+    .catch((error) => next(error))
 })
 
-app.delete("/api/persons/:id", (req, res) => {
+app.delete("/api/persons/:id", (req, res, next) => {
   Person.findByIdAndDelete(req.params.id)
     .then(() => res.status(204).end())
-    .catch(() => res.status(404).end())
+    .catch((error) => next(error))
 })
+
+// Error Handling
+
+const unknownEndpoint = (_, res) => {
+  res.status(404).send({ error: 'unknown endpoint' })
+}
+
+app.use(unknownEndpoint)
+
+const errorHandler = (error, _, res, next) => {
+  console.error(error.message)
+
+  if (error.name === 'CastError') {
+    return res.status(400).send({ error: 'malformatted id' })
+  }
+
+  next(error)
+}
+
+app.use(errorHandler)
 
 app.listen(port, () => {
   console.log(`Phonebook listening on port ${port}`)
