@@ -35,3 +35,5 @@
   - validate name should be at-least 3 character long
 - Step 20:
   - add validation for phone number too
+- Step 21:
+  - deploy
