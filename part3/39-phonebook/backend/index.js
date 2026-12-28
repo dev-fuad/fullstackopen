@@ -17,10 +17,10 @@ app.get("/", (_, res) => {
 })
 
 app.get("/info", (_, res) => {
-  Person.find({})
-    .then((persons) => {
+  Person.estimatedDocumentCount({})
+    .then((count) => {
       res.send(`
-        <p>Phonebook have info for ${persons.length} people</p>
+        <p>Phonebook have info for ${count} people</p>
         <p>${new Date().toString()}</p>
       `)
     })
