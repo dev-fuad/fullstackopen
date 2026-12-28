@@ -1,6 +1,8 @@
 import express from "express"
 import morgan from "morgan"
 
+import Person from "./models/person.js"
+
 const app = express()
 const port = process.env.PORT || 3001
 
@@ -45,7 +47,9 @@ app.get("/info", (req, res) => {
 })
 
 app.get("/api/persons", (req, res) => {
-  res.json(data)
+  Person.find({}).then((persons) => {
+    res.json(persons)
+  })
 })
 
 app.post("/api/persons", (req, res) => {
@@ -75,13 +79,9 @@ app.post("/api/persons", (req, res) => {
 
 app.get("/api/persons/:id", (req, res) => {
   const id = req.params.id
-  const person = data.find(p => p.id === id)
-
-  if (person) {
-    res.json(person)
-  } else {
-    res.status(404).end()
-  }
+  Person.findById(id)
+    .then((person) => res.json(person))
+    .catch(() => res.status(404).end())
 })
 
 app.delete("/api/persons/:id", (req, res) => {
