@@ -30,4 +30,8 @@
 - Step 17:
   - support updating an entry with PUT method
 - Step 18:
+  - rectify and verify /info and /api/persons/:id paths
+- Step 19:
   - validate name should be at-least 3 character long
+- Step 20:
+  - add validation for phone number too

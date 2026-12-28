@@ -17,7 +17,17 @@ const personSchema = new mongoose.Schema({
     minLength: [3, 'The name should be at-least 3 characters long'],
     required: true
   },
-  phone: String
+  phone: {
+    type: String,
+    minLength: [8, 'The phone should be at-least 8 digits long'],
+    validate: {
+      validator: function(v) {
+        return /^\d{2,3}-\d+$/.test(v);
+      },
+      message: props => `${props.value} is not a valid phone number!`
+    },
+    required: true
+  }
 })
 
 personSchema.set('toJSON', {
