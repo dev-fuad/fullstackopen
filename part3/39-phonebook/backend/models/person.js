@@ -12,7 +12,11 @@ mongoose.connect(url, { family: 4 }) // family: 4 means use IPv4 only
 
 
 const personSchema = new mongoose.Schema({
-  name: String,
+  name: {
+    type: String,
+    minLength: [3, 'The name should be at-least 3 characters long'],
+    required: true
+  },
   phone: String
 })
 

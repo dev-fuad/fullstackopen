@@ -48,6 +48,15 @@ const App = () => {
         'error'
       )
       setPersons(persons.filter((p) => p.name !== person.name))
+    } else if (error.status <= 400 && error.status < 500 && error.response.data.error) {
+      setNotification(
+        error.response.data.error,
+        'error'
+      )
+    } else {
+      console.log('error', error.name)
+      console.log('- ', error.message)
+      console.log('- ', error.response)
     }
   }
 
@@ -90,7 +99,10 @@ const App = () => {
         setNewName('')
         setPhone('')
       })
-      .catch(logFailure('Create'))
+      .catch((error) => {
+        handleError(error)
+        logFailure('Create')(error)
+      })
   }
 
   const removePerson = (person, error) => {

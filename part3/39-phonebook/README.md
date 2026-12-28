@@ -29,3 +29,5 @@
   - move the error handling of the application to a new error handler middleware
 - Step 17:
   - support updating an entry with PUT method
+- Step 18:
+  - validate name should be at-least 3 character long

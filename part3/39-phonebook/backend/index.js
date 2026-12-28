@@ -78,7 +78,7 @@ app.put("/api/persons/:id", (req, res, next) => {
     })
   }
 
-  Person.findByIdAndUpdate(req.params.id, { name, phone }, { returnDocument: 'after' })
+  Person.findByIdAndUpdate(req.params.id, { name, phone }, { returnDocument: 'after', runValidators: true })
     .then((person) => res.json(person))
     .catch((error) => next(error))
 })
@@ -102,6 +102,8 @@ const errorHandler = (error, _, res, next) => {
 
   if (error.name === 'CastError') {
     return res.status(400).send({ error: 'malformatted id' })
+  } else if (error.name === 'ValidationError') {
+    return res.status(400).json({ error: error.message })
   }
 
   next(error)
