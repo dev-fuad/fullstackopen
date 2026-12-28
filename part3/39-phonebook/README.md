@@ -37,3 +37,5 @@
   - add validation for phone number too
 - Step 21:
   - deploy
+- Step 22:
+  - setup eslint

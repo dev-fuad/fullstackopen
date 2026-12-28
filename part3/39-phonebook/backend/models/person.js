@@ -3,7 +3,6 @@ import mongoose from 'mongoose'
 
 dotenv.config()
 const url = process.env.MONGODB_URI
-console.log({url})
 
 mongoose.set('strictQuery', false)
 mongoose.connect(url, { family: 4 }) // family: 4 means use IPv4 only

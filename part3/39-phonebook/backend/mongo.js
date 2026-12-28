@@ -6,7 +6,7 @@ if (process.argv.length < 3) {
 }
 
 const password = process.argv[2]
-const url = `--redacted--`
+const url = `--redacted--uses-${password}`
 
 mongoose.set('strictQuery', false)
 
