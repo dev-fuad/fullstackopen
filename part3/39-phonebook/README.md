@@ -27,3 +27,5 @@
   - update the DELETE method to remove entry from DB
 - Step 16:
   - move the error handling of the application to a new error handler middleware
+- Step 17:
+  - support updating an entry with PUT method

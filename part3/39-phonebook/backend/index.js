@@ -40,16 +40,20 @@ app.post("/api/persons", (req, res, next) => {
       error: 'missing name or phone number in body'
     })
   }
-  // if (data.some(p => p.name === name)) {
-  //   return res.status(400).json({
-  //     error: `${name} already exists in Phonebook`
-  //   })
-  // }
 
-  const person = new Person({ name, phone })
+  Person.findOne({ name })
+    .then((_person) => {
+      if (_person) {
+        return res.status(400).json({
+          error: `${name} already exists in Phonebook`
+        })
+      }
 
-  person.save()
-    .then((savedPerson) => res.status(201).json(savedPerson))
+      const person = new Person({ name, phone })
+
+      return person.save()
+        .then((savedPerson) => res.status(201).json(savedPerson))
+    })
     .catch((error) => next(error))
 })
 
@@ -62,6 +66,20 @@ app.get("/api/persons/:id", (req, res, next) => {
       else
         res.status(404).end()
     })
+    .catch((error) => next(error))
+})
+
+app.put("/api/persons/:id", (req, res, next) => {
+  const name = req.body.name?.trim?.()
+  const phone = req.body.phone?.trim?.()
+  if (!name?.length || !phone?.length) {
+    return res.status(400).json({
+      error: 'missing name or phone number in body'
+    })
+  }
+
+  Person.findByIdAndUpdate(req.params.id, { name, phone }, { returnDocument: 'after' })
+    .then((person) => res.json(person))
     .catch((error) => next(error))
 })
 
