@@ -79,3 +79,14 @@ Contents
     - exercise 3.9: make the backend work with frontend
     - exercise 3.10: deploy our backend at https://fullstackopen-486a.onrender.com
     - exercise 3.11: deploy our app (with frontend dist) at https://fullstackopen-486a.onrender.com
+    - exercise 3.12: try connection to Mongo Atlas with mongoose
+    - exercise 3.13: connect DB with actual Backend moving get and getAll functions to use our MongoDB
+    - exercise 3.14: update POST method to save numbers to backend
+    - exercise 3.15: update DELETE method to remove entry from DB
+    - exercise 3.16: move the error handling of the application to a new error handler middleware
+    - exercise 3.17: support updating an entry with PUT method
+    - exercise 3.18: update /info path and verify get /:id path are working
+    - exercise 3.19: validate name should be at-least 3 character long
+    - exercise 3.20: Add validation for phone number
+    - exercise 3.21: deploy
+    - exercise 3.22: setup eslint
