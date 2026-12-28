@@ -57,24 +57,18 @@ app.post("/api/persons", (req, res) => {
   const phone = req.body.phone?.trim?.()
   if (!name?.length || !phone?.length) {
     return res.status(400).json({
-      error: 'missing name or number in body'
+      error: 'missing name or phone number in body'
     })
   }
-  if (data.some(p => p.name === name)) {
-    return res.status(400).json({
-      error: `${name} already exists in Phonebook`
-    })
-  }
+  // if (data.some(p => p.name === name)) {
+  //   return res.status(400).json({
+  //     error: `${name} already exists in Phonebook`
+  //   })
+  // }
 
-  const person = {
-    id: Math.floor(Math.random() * 10000),
-    name: req.body.name.trim(),
-    phone: req.body.phone.trim()
-  }
+  const person = new Person({ name, phone })
 
-  data.push(person)
-
-  res.status(201).json(person)
+  person.save().then((savedPerson) => res.status(201).json(savedPerson))
 })
 
 app.get("/api/persons/:id", (req, res) => {
