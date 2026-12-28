@@ -63,3 +63,19 @@ Contents
     - exercise 2.18: create a searchable countries app
     - exercise 2.19: let user select country to show details of.
     - exercise 2.20: show weather of capital of selected country
+
+- Part 3: Programming a server with NodeJS and Express
+
+  - [phonebook](/part3/31-phonebook/README.md)
+    - exercise 3.1: serve a hardcoded list
+    - exercise 3.2: return a info page with number of records present
+    - exercise 3.3: create a route to get data for a single entry in phonebook
+    - exercise 3.4: allow user to delete a single entry
+    - exercise 3.5: allow user to add a new entry in phonebook
+    - exercise 3.6: add error message if name already exist in phonebook
+    - exercise 3.7: add morgan logger
+    - exercise 3.8: log data sent in POST request
+  - [phonebook](/part3/39-phonebook/backend/README.md)
+    - exercise 3.9: make the backend work with frontend
+    - exercise 3.10: deploy our backend at https://fullstackopen-486a.onrender.com
+    - exercise 3.11: deploy our app (with frontend dist) at https://fullstackopen-486a.onrender.com
