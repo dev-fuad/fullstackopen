@@ -1,3 +1,5 @@
+import countBy from 'lodash.countby'
+
 export const dummy = (blogs) => {
   return 1
 }
@@ -9,6 +11,20 @@ export const totalLikes = (blogs) => {
 export const favoriteBlog = (blogs) => {
   return blogs.reduce(
     (acc, curr) => ((curr.likes ?? 0) > (acc?.likes ?? 0) ? curr : acc),
+    undefined,
+  )
+}
+
+export const mostBlogs = (blogs) => {
+  const counts = countBy(blogs, 'author')
+  return Object.entries(counts).reduce(
+    (acc, curr) =>
+      curr[1] > (acc?.blogs ?? 0)
+        ? {
+            author: curr[0],
+            blogs: curr[1],
+          }
+        : acc,
     undefined,
   )
 }
