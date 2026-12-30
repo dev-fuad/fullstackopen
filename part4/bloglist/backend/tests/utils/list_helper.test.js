@@ -5,6 +5,7 @@ import {
   dummy,
   favoriteBlog,
   mostBlogs,
+  mostLikes,
   totalLikes,
 } from '../../utils/list_helper.js'
 
@@ -131,5 +132,24 @@ describe('most blogs', () => {
   test('for a big list finds the author with most blogs', () => {
     const result = mostBlogs(listWithMultipleBlogs)
     assert.deepEqual(result, { author: 'Robert C. Martin', blogs: 3 })
+  })
+})
+
+describe('most likes', () => {
+  test('of empty list is undefined', () => {
+    const blogs = []
+
+    const result = mostLikes(blogs)
+    assert.strictEqual(result, undefined)
+  })
+
+  test("when list has only one blog, equals that blog's author", () => {
+    const result = mostLikes(listWithOneBlog)
+    assert.deepEqual(result, { author: 'Edsger W. Dijkstra', likes: 5 })
+  })
+
+  test('for a big list finds the author with most blogs', () => {
+    const result = mostLikes(listWithMultipleBlogs)
+    assert.deepEqual(result, { author: 'Edsger W. Dijkstra', likes: 17 })
   })
 })

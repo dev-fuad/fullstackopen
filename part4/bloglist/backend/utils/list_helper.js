@@ -28,3 +28,26 @@ export const mostBlogs = (blogs) => {
     undefined,
   )
 }
+
+export const mostLikes = (blogs) => {
+  const likes = blogs.reduce((acc, curr) => {
+    if (!acc[curr.author]) {
+      acc[curr.author] = curr.likes
+    } else {
+      acc[curr.author] += curr.likes
+    }
+    return acc
+  }, {})
+
+
+  return Object.entries(likes).reduce(
+    (acc, curr) =>
+      curr[1] > (acc?.likes ?? 0)
+        ? {
+            author: curr[0],
+            likes: curr[1],
+          }
+        : acc,
+    undefined,
+  )
+}
