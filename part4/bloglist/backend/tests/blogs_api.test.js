@@ -45,6 +45,17 @@ describe('Blogs API', () => {
     assert.strictEqual(response.body.length, initialBlogs.length)
   })
 
+  test.only('blog should return "id" instead of "_id"', async () => {
+    const response = await api.get('/api/blogs')
+
+    const blogs = response.body
+
+    assert(blogs.every((blog) => 
+      Object.keys(blog).includes('id')
+      && !Object.keys(blog).includes('_id')
+    ))
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })

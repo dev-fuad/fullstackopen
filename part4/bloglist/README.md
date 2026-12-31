@@ -1,5 +1,6 @@
 # Blog List
 
+Part 4-a
 - Step 1
   - setup the blog list project
 - Step 2
@@ -7,7 +8,10 @@
 
 - Step 3 - 7 were made on temporary file
 
-- Step 8
+Part 4-b
+- Step 1
   - setup supertest
   - write tests for the get API
   - update blogs controller to use async/await
+- Step 2
+  - write a test to assert that blog objects returned from APIs have identifier as "id" instead of "_id"
