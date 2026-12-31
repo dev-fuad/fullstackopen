@@ -15,3 +15,5 @@ Part 4-b
   - update blogs controller to use async/await
 - Step 2
   - write a test to assert that blog objects returned from APIs have identifier as "id" instead of "_id"
+- Step 3
+  - verify POST request creates a new blog
