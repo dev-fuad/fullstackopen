@@ -19,3 +19,5 @@ Part 4-b
   - verify POST request creates a new blog
 - Step 4
   - assert that if "likes" property is missing it defaults to 0 likes
+- Step 5
+  - assert that if either "title" 0r "url" is missing it fails with status 400

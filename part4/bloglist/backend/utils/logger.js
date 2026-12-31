@@ -1,9 +1,15 @@
+import { isTestEnv } from './config.js'
+
 const info = (...params) => {
-  console.log(...params)
+  if (!isTestEnv) {
+    console.log(...params)
+  }
 }
 
 const error = (...params) => {
-  console.error(...params)
+  if (!isTestEnv) {
+    console.error(...params)
+  }
 }
 
 export default { info, error }

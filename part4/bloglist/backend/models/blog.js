@@ -5,9 +5,8 @@ const blogSchema = Schema({
   author: {
     type: String,
     minLength: 3,
-    required: true,
   },
-  url: String,
+  url: { type: String, required: true },
   likes: {
     type: Number,
     default: 0

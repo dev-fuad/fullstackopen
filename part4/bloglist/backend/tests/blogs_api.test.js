@@ -80,7 +80,7 @@ describe('Blogs API', () => {
     assert(blogs.includes(newBlog.title))
   })
 
-  test.only('if likes is missing in request body it defaults to 0', async () => {
+  test('if likes is missing in request body it defaults to 0', async () => {
     const newBlog = {
       title: 'Under the Red Hood',
       author: 'Judd Winick',
@@ -94,6 +94,34 @@ describe('Blogs API', () => {
 
     assert(Object.keys(response.body).includes('likes'))
     assert.strictEqual(response.body.likes, 0)
+  })
+
+  test.only('if title is missing the request should respond', async () => {
+    const newBlog = {
+      author: 'Judd Winick',
+      url: 'https://tv.apple.com/gb/movie/batman-under-the-red-hood/umc.cmc.6nkea3ww3nipfuzfwr0mf8cva',
+      likes: 3622
+    }
+
+    const response = await api.post('/api/blogs')
+      .send(newBlog)
+      .expect(400)
+
+    assert(Object.keys(response.body).includes('error'))
+  })
+
+  test.only('if url is missing the request should respond', async () => {
+    const newBlog = {
+      title: 'Under the Red Hood',
+      author: 'Judd Winick',
+      likes: 3622
+    }
+
+    const response = await api.post('/api/blogs')
+      .send(newBlog)
+      .expect(400)
+
+    assert(Object.keys(response.body).includes('error'))
   })
 
   after(async () => {
