@@ -17,3 +17,5 @@ Part 4-b
   - write a test to assert that blog objects returned from APIs have identifier as "id" instead of "_id"
 - Step 3
   - verify POST request creates a new blog
+- Step 4
+  - assert that if "likes" property is missing it defaults to 0 likes

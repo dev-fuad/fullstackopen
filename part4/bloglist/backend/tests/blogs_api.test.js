@@ -13,13 +13,13 @@ describe('Blogs API', () => {
     {
       title: 'The Killing Joke',
       author: 'Alan moore',
-      link: 'https://tv.apple.com/gb/movie/batman-the-killing-joke/umc.cmc.4efmsfqnqellnld6nrlmc6ggt',
+      url: 'https://tv.apple.com/gb/movie/batman-the-killing-joke/umc.cmc.4efmsfqnqellnld6nrlmc6ggt',
       likes: 2348,
     },
     {
       title: 'A death in the family',
       author: 'Jim Starlin',
-      link: 'https://tv.apple.com/gb/movie/batman-death-in-the-family/umc.cmc.34sqfufvw28sepeazjwfdbxgd',
+      url: 'https://tv.apple.com/gb/movie/batman-death-in-the-family/umc.cmc.34sqfufvw28sepeazjwfdbxgd',
       likes: 3456,
     },
   ]
@@ -56,11 +56,11 @@ describe('Blogs API', () => {
     ))
   })
 
-  test.only('can add a new blog', async () => {
+  test('can add a new blog', async () => {
     const newBlog = {
       title: 'Knightfall',
       author: 'Chuck Dixon',
-      link: 'https://tv.apple.com/gb/movie/batman-knightfall-part-1-knightfall/umc.cmc.g1hjthf6tc6jermx33enkps',
+      url: 'https://tv.apple.com/gb/movie/batman-knightfall-part-1-knightfall/umc.cmc.g1hjthf6tc6jermx33enkps',
       likes: 2784
     }
 
@@ -78,6 +78,22 @@ describe('Blogs API', () => {
     const blogs = response.body.map((blog) => blog.title)
 
     assert(blogs.includes(newBlog.title))
+  })
+
+  test.only('if likes is missing in request body it defaults to 0', async () => {
+    const newBlog = {
+      title: 'Under the Red Hood',
+      author: 'Judd Winick',
+      url: 'https://tv.apple.com/gb/movie/batman-under-the-red-hood/umc.cmc.6nkea3ww3nipfuzfwr0mf8cva'
+    }
+
+    let response = await api.post('/api/blogs')
+      .send(newBlog)
+      .expect(201)
+      .expect('Content-Type', /application\/json/)
+
+    assert(Object.keys(response.body).includes('likes'))
+    assert.strictEqual(response.body.likes, 0)
   })
 
   after(async () => {
