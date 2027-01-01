@@ -17,6 +17,7 @@ mongoose
   )
 
 app.use(json())
+app.use(logger.request)
 
 app.use('/api/blogs', blogsRouter)
 
