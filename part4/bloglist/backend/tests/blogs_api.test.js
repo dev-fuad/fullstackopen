@@ -135,6 +135,28 @@ describe('Blogs API', () => {
     })
   })
 
+  describe('deleting a blog', () => {
+    test.only('succeeds with 204 if id exists', async () => {
+      const existingBlog = (await blogsInDB())[0]
+      await api.delete('/api/blogs/' + existingBlog.id)
+        .expect(204)
+
+      const refreshedBlogs = await blogsInDB()
+      assert(refreshedBlogs.every((blog) => blog.id !== existingBlog.id))
+    })
+
+    test.only('fails with 404 if the id does not exist', async () => {
+      const validNonExistingId = await nonExistingId()
+      await api.delete('/api/blogs/' + validNonExistingId)
+        .expect(404)
+    })
+
+    test.only('fails with 400 for invalid id', async () => {
+      await api.delete('/api/blogs/invalid_id')
+        .expect(400)
+    })
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
