@@ -37,4 +37,21 @@ blogsRouter.delete('/:id', async (req, res) => {
   }
 })
 
+blogsRouter.put('/:id', async (req, res) => {
+  const blog = await Blog.findById(req.params.id)
+
+  if (!blog) {
+    return res.status(404).end()
+  }
+
+  blog.title = req.body.title
+  blog.author = req.body.author
+  blog.url = req.body.url
+  blog.likes = req.body.likes
+
+  const updated = await blog.save()
+
+  res.json(updated)
+})
+
 export default blogsRouter

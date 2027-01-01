@@ -23,4 +23,5 @@ Part 4-b
   - assert that if either "title" 0r "url" is missing it fails with status 400
 - Step 6
   - write the request for deleting a blog with tests
-
+- Step 7
+  - write the request for updating a blog with tests

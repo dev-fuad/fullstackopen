@@ -136,7 +136,7 @@ describe('Blogs API', () => {
   })
 
   describe('deleting a blog', () => {
-    test.only('succeeds with 204 if id exists', async () => {
+    test('succeeds with 204 if id exists', async () => {
       const existingBlog = (await blogsInDB())[0]
       await api.delete('/api/blogs/' + existingBlog.id)
         .expect(204)
@@ -145,15 +145,28 @@ describe('Blogs API', () => {
       assert(refreshedBlogs.every((blog) => blog.id !== existingBlog.id))
     })
 
-    test.only('fails with 404 if the id does not exist', async () => {
+    test('fails with 404 if the id does not exist', async () => {
       const validNonExistingId = await nonExistingId()
       await api.delete('/api/blogs/' + validNonExistingId)
         .expect(404)
     })
 
-    test.only('fails with 400 for invalid id', async () => {
+    test('fails with 400 for invalid id', async () => {
       await api.delete('/api/blogs/invalid_id')
         .expect(400)
+    })
+  })
+
+  describe('updating a blog', () => {
+    test.only('succeeds with valid data for an existing id', async () => {
+      const existingBlog = (await blogsInDB())[0]
+      existingBlog.likes = 4000
+
+      const response = await api.put('/api/blogs/' + existingBlog.id)
+        .send(existingBlog)
+        .expect(200)
+
+      assert.strictEqual(response.body.likes, 4000)
     })
   })
 
